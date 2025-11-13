@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chatbot</title>
+</head>
+<body>
+    <div class="container"></div>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script src="https://unpkg.com/supersimpledev/chatbot.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script type="text/babel">
+        function Display({Text, setText}){
+            return (
+                <div>
+                    <input placeholder="Type a name here" value={Text} onChange={(e) => setText(e.target.value)}/>
+                    <Reset Text={Text} setText={setText}/>
+                    <Example Text={Text} setText={setText}/>
+                    <p>{Text}</p>
+                    
+                </div>
+            );
+        }
+
+        function Reset({Text, setText}){
+            function setZero(){
+                setText('');
+            }
+            return (
+                <button onClick={setZero}>Reset</button>
+            );
+        }
+
+        function Example({Text, setText}){
+            function setName(){
+                const name = "Jenish Shrestha";
+                setText("");
+                let index = 0;
+                const interval = setInterval(() => {
+                    if (index < name.length){
+                        setText(prev => prev + name.charAt(index));
+                        index+=1;
+                    } else {
+                        clearInterval(interval);
+                    }
+                }, 100);
+            }
+            return (
+                <button onClick={setName}>Example</button>
+            );
+        }
+
+        function App(){
+            const [Text, setText] = React.useState('');
+            return (
+                <>
+                   <Display Text={Text} setText={setText}/> 
+                   
+                </>
+            )
+        }
+        const container = document.querySelector('.container');
+        ReactDOM.createRoot(container).render(<App/>);
+    </script>
+</body>
+</html> 

@@ -1,0 +1,31 @@
+.chat-user{
+    display: flex;
+    justify-content: end;
+    align-items: start;
+}
+.chat-bot{
+    display: flex;
+    justify-content: start;
+    align-items: start;
+}
+.Message{
+    background-color: rgb(238, 238, 238);
+    padding: 15px 20px;
+    border-radius: 10px;
+    margin-right: 10px;
+    margin-left: 10px;
+    margin-bottom: 20px;
+    max-width: 300px;
+}
+.profile{
+    width: 45px;
+}
+.timestamp {
+    width: 10px;
+    height: 5px;
+    font-size: 5px;
+    color: gray;
+    margin-top: 10px;
+    text-align: right;
+    opacity: 0.5;
+}
